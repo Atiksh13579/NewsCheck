@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewsCheck – Verify News Before You Share</title>
+<meta name="description" content="Upload a news video, audio or report and check it against verified sources like Times of India, The Hindu, NDTV and fact-checkers.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0e1a; --bg2:#12162a; --card:#171c34; --line:#262c4d;
+  --text:#eef1ff; --muted:#9aa3cf; --a:#6c5ce7; --b:#00b4d8; --ok:#2ecc8f; --warn:#f5b942; --bad:#ff5d73;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+/* glow background */
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:radial-gradient(600px 400px at 15% 8%,#6c5ce744,transparent 70%),
+             radial-gradient(550px 380px at 88% 18%,#00b4d838,transparent 70%)}
+/* nav */
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#0b0e1acc;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{font-weight:800;font-size:1.25rem;display:flex;gap:9px;align-items:center}
+.logo span{background:linear-gradient(135deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{display:flex;gap:26px;align-items:center;font-size:.93rem;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:12px;font-weight:600;
+  background:linear-gradient(135deg,var(--a),var(--b));color:#fff;box-shadow:0 8px 28px #6c5ce755;transition:.2s;border:0;cursor:pointer;font-size:1rem}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 34px #6c5ce777}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--text)}
+.btn.ghost:hover{border-color:var(--a)}
+.btn.sm{padding:9px 18px;font-size:.9rem}
+/* hero */
+.hero{padding:90px 0 60px;text-align:center}
+.pill{display:inline-block;padding:6px 16px;border-radius:99px;border:1px solid var(--line);background:#ffffff08;color:var(--muted);font-size:.85rem;margin-bottom:22px}
+.pill b{color:var(--ok)}
+h1{font-size:clamp(2.3rem,6vw,4.1rem);line-height:1.1;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(135deg,#a79bff,var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:640px;margin:22px auto 34px;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.trust{margin-top:48px;color:var(--muted);font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+.logos{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.logos span{padding:7px 16px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);color:#c9d0f5;font-size:.88rem;font-weight:600}
+/* sections */
+section{padding:70px 0}
+.eyebrow{color:var(--b);font-weight:700;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;text-align:center}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);text-align:center;margin:8px 0 12px;font-weight:800;letter-spacing:-.01em}
+.lead{text-align:center;color:var(--muted);max-width:600px;margin:0 auto 44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:#6c5ce788}
+.ico{font-size:1.9rem;width:54px;height:54px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#6c5ce733,#00b4d822);margin-bottom:14px}
+.card h3{font-size:1.1rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.94rem}
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.step{position:relative;padding:26px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:34px;height:34px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;background:linear-gradient(135deg,var(--a),var(--b))}
+.step h3{margin:6px 0}.step p{color:var(--muted);font-size:.94rem}
+/* verdict preview */
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:10px}
+.v{padding:22px;border-radius:16px;border:1px solid #ffffff1a}
+.v h4{font-size:1.15rem;margin-bottom:4px}.v p{font-size:.9rem;color:#d3d8f5}
+.v.r{background:#0e3b2b}.v.u{background:#4a3a10}.v.f{background:#4a1620}
+/* app embed */
+.frame{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card);box-shadow:0 30px 80px #0008}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--bg2);border-bottom:1px solid var(--line)}
+.dot{width:11px;height:11px;border-radius:50%}
+.url{margin-left:12px;flex:1;font-size:.8rem;color:var(--muted);background:var(--bg);padding:5px 12px;border-radius:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+iframe{width:100%;height:760px;border:0;display:block;background:#0f1220}
+.note{text-align:center;color:var(--muted);font-size:.85rem;margin-top:14px}
+/* disclaimer + footer */
+.disc{background:#f5b94211;border:1px solid #f5b94244;border-radius:16px;padding:22px 26px;color:#f3dfb4;font-size:.93rem}
+.disc b{color:var(--warn)}
+footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px;color:var(--muted);font-size:.88rem}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px}
+@media(max-width:720px){.links a:not(.btn){display:none}iframe{height:640px}.hero{padding-top:60px}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap nav">
+  <a href="#" class="logo">🛡️ <span>NewsCheck</span></a>
+  <div class="links">
+    <a href="#features">Features</a><a href="#how">How it works</a><a href="#demo">Live app</a>
+    <a class="btn sm" href="https://newscheck-bfqdeplmrghvrnpandi3cn.streamlit.app/" target="_blank" rel="noopener">Launch App ↗</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="pill"><b>●</b> Free to use · No sign-up required</div>
+  <h1>Check the news<br><em>before you share it.</em></h1>
+  <p class="sub">Upload a news video, audio clip or report. NewsCheck cross-checks it against verified newsrooms and fact-checkers, then tells you what's real.</p>
+  <div class="cta">
+    <a class="btn" href="https://newscheck-bfqdeplmrghvrnpandi3cn.streamlit.app/" target="_blank" rel="noopener">🚀 Open NewsCheck App</a>
+    <a class="btn ghost" href="#how">See how it works</a>
+  </div>
+  <div class="trust">Cross-checked against</div>
+  <div class="logos">
+    <span>Times of India</span><span>The Hindu</span><span>NDTV</span><span>Indian Express</span>
+    <span>Hindustan Times</span><span>Reuters</span><span>BBC</span><span>PIB</span>
+    <span>Alt News</span><span>BOOM</span><span>Factly</span>
+  </div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <div class="eyebrow">Features</div>
+  <h2>Everything you need to spot misinformation</h2>
+  <p class="lead">Built for the WhatsApp-forward era — fast, simple and backed by trusted reporting.</p>
+  <div class="grid">
+    <div class="card"><div class="ico">🎥</div><h3>Video &amp; audio check</h3><p>Upload a news clip. We transcribe the speech and verify what's being claimed.</p></div>
+    <div class="card"><div class="ico">📝</div><h3>Reports &amp; PDFs</h3><p>Paste a forwarded message, upload a PDF or drop an article link for instant analysis.</p></div>
+    <div class="card"><div class="ico">✅</div><h3>Verified sources only</h3><p>Results come only from established outlets and recognised fact-checking organisations.</p></div>
+    <div class="card"><div class="ico">🤖</div><h3>AI-assisted reasoning</h3><p>Claims are extracted and weighed strictly against retrieved evidence — no guessing.</p></div>
+    <div class="card"><div class="ico">📰</div><h3>Live verified news</h3><p>Browse the latest headlines from trusted newsrooms on any topic you care about.</p></div>
+    <div class="card"><div class="ico">🔗</div><h3>Open the proof</h3><p>Every verdict links to the original articles so you can read and judge for yourself.</p></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="eyebrow">How it works</div>
+  <h2>Three steps to the truth</h2>
+  <p class="lead">No technical knowledge needed.</p>
+  <div class="steps">
+    <div class="step"><h3>Upload</h3><p>Add a video, audio file, text, PDF or link of the news you want to verify.</p></div>
+    <div class="step"><h3>Analyse</h3><p>We pull out the key claims and search verified newsrooms and fact-checkers.</p></div>
+    <div class="step"><h3>Get the verdict</h3><p>See a clear result with a confidence score and links to matching reports.</p></div>
+  </div>
+  <div class="verdicts" style="margin-top:44px">
+    <div class="v r"><h4>✅ Likely Real</h4><p>Multiple verified outlets report closely matching stories.</p></div>
+    <div class="v u"><h4>⚠️ Unverified</h4><p>Not enough trusted coverage found yet. Not proof it's fake — be cautious.</p></div>
+    <div class="v f"><h4>🚫 Likely Fake</h4><p>A fact-checker has debunked it, or it contradicts verified reporting.</p></div>
+  </div>
+</div></section>
+
+<section id="demo"><div class="wrap">
+  <div class="eyebrow">Try it now</div>
+  <h2>The live app</h2>
+  <p class="lead">Use NewsCheck right here, or open it in a full window for the best experience.</p>
+  <div class="frame">
+    <div class="bar">
+      <span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span>
+      <div class="url">newscheck-bfqdeplmrghvrnpandi3cn.streamlit.app</div>
+      <a class="btn sm" href="https://newscheck-bfqdeplmrghvrnpandi3cn.streamlit.app/" target="_blank" rel="noopener">Full screen ↗</a>
+    </div>
+    <iframe src="https://newscheck-bfqdeplmrghvrnpandi3cn.streamlit.app/?embed=true" title="NewsCheck app" loading="lazy" allow="clipboard-write"></iframe>
+  </div>
+  <p class="note">App not loading? Free Streamlit apps sleep when idle — click “Wake up” inside the frame or <a href="https://newscheck-bfqdeplmrghvrnpandi3cn.streamlit.app/" target="_blank" rel="noopener" style="color:var(--b)">open it directly</a>.</p>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+  <div class="disc"><b>Please note:</b> NewsCheck checks whether a story is reported by verified outlets. It cannot detect edited or AI-generated (deepfake) videos, and very recent breaking news may show as “Unverified”. Always open the linked sources before sharing.</div>
+</div></section>
+
+<footer><div class="wrap foot">
+  <div>🛡️ <b>NewsCheck</b> — Think before you share.</div>
+  <div><a href="https://newscheck-bfqdeplmrghvrnpandi3cn.streamlit.app/" target="_blank" rel="noopener" style="color:var(--b)">Launch the app ↗</a></div>
+</div></footer>
+
+</body>
+</html>
